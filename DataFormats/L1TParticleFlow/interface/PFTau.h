@@ -55,6 +55,11 @@ namespace l1t {
     float dxy() const { return dxy_; }
     const float* NNValues() const { return NNValues_; }
 
+    // PF constituent indices
+    std::vector<unsigned> pfConstituents_;
+    void setPFConstituents(const std::vector<unsigned>& indices) { pfConstituents_ = indices; }
+    const std::vector<unsigned>& pfConstituents() const { return pfConstituents_; }
+
     bool passMass() const { return (mass() < 2 + pt() / PTSCALING_MASSCUT); }
     bool passLooseNN() const { return iso_ > PFTAU_NN_LOOSE_CUT; }
     bool passLooseNNMass() const {
